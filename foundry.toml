@@ -7,4 +7,13 @@ optimizer_runs  = 1000                                  # The number of optimize
 fs_permissions  = [{ access = "read", path = "./"}]     # Gives permission to read files for compilation objects.
 evm_version = "prague"
 
+# 0.5.x legacy levels（AlienCodex 等）单独编译到共享 out/，供 vm.getCode 读取
+[profile.legacy]
+src = 'src-legacy'
+test = 'src-legacy'
+out = 'out'
+libs = ['lib']
+solc = '0.5.17'
+optimizer = false
+
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
